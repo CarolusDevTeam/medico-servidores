@@ -1,12 +1,16 @@
-# medico-servidores
+<p align="center"><img src="assets/banner-es.svg" alt="medico-servidores" width="100%"></p>
 
-[English](README.md) | **Español**
+<p align="center">
+  <a href="https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml"><img src="https://img.shields.io/github/actions/workflow/status/CarolusDevTeam/medico-servidores/pruebas.yml?style=flat-square&labelColor=1b2340&label=pruebas" alt="Pruebas"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-d9b26b?style=flat-square&labelColor=1b2340" alt="Licencia: MIT"></a>
+  <img src="https://img.shields.io/badge/probado%20en-Ubuntu%20%7C%20Debian%20%7C%20Rocky-d9b26b?style=flat-square&labelColor=1b2340" alt="Probado en Ubuntu, Debian y Rocky">
+</p>
+
+<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
+
+<p align="center"><a href="#instalación">Instalación</a> · <a href="#qué-detecta">Qué detecta</a> · <a href="#vigilancia">Vigilancia</a> · <a href="#sin-claude">Sin Claude</a> · <a href="#pruebas">Pruebas</a></p>
 
 Un plugin de Claude Code que le pasa consulta a tu servidor Linux y te explica en lenguaje llano qué está mal y cómo arreglarlo. Pensado para servidores que han crecido con prisas: unos cuantos proyectos en Docker, un firewall que alguien montó una vez y un SSH que nadie ha vuelto a mirar.
-
-[![pruebas](https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml/badge.svg)](https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml)
-[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-3b82f6)](LICENSE)
-![Ubuntu | Debian | Rocky](https://img.shields.io/badge/probado%20en-Ubuntu%20%7C%20Debian%20%7C%20Rocky-555)
 
 ![Salida del chequeo en un servidor de prueba con fallos metidos a propósito](assets/chequeo.svg)
 
@@ -39,6 +43,8 @@ Lo que se repite una y otra vez en servidores de verdad, empezando por lo que ca
 | Salud de Docker | Contenedores reiniciándose en bucle o unhealthy, logs sin límite llenando el disco, gigas de imágenes viejas. |
 | Disco y memoria | Discos o inodos casi llenos, procesos que el sistema ha matado por falta de RAM. |
 | Mantenimiento | Servicios de systemd caídos, parches de seguridad pendientes, actualizaciones automáticas apagadas, reinicio pendiente, certificados HTTPS a punto de caducar, reloj sin sincronizar. |
+
+![Revisa, confirma, explica, arregla contigo, vigila](assets/flujo-es.svg)
 
 El chequeo es de solo lectura. Claude confirma lo dudoso con sus propios comandos de solo lectura antes de dar el informe, y no cambia nada sin preguntarte antes, cambio a cambio. Además conoce las trampas que convierten un arreglo rápido en una caída: apps que llegan a sus propios servicios por la IP pública, reglas de Docker que van en `DOCKER-USER` y no en INPUT, y quedarte fuera del SSH por no probar antes otra sesión.
 
@@ -88,3 +94,7 @@ Para entender cómo está hecho o añadir un chequeo nuevo, lee la [guía del pr
 ## Licencia
 
 [MIT](LICENSE)
+
+---
+
+<p align="center"><sub>Hecho por <a href="https://github.com/CarolusDevTeam">Carolus</a>. Si te resulta útil, una estrella ayuda a que otros lo encuentren.</sub></p>

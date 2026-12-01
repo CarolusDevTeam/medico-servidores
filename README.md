@@ -1,12 +1,16 @@
-# medico-servidores
+<p align="center"><img src="assets/banner-en.svg" alt="medico-servidores" width="100%"></p>
 
-**English** | [Español](README.es.md)
+<p align="center">
+  <a href="https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml"><img src="https://img.shields.io/github/actions/workflow/status/CarolusDevTeam/medico-servidores/pruebas.yml?style=flat-square&labelColor=1b2340&label=tests" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-d9b26b?style=flat-square&labelColor=1b2340" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/tested%20on-Ubuntu%20%7C%20Debian%20%7C%20Rocky-d9b26b?style=flat-square&labelColor=1b2340" alt="Tested on Ubuntu, Debian and Rocky">
+</p>
+
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
+<p align="center"><a href="#install">Install</a> · <a href="#what-it-catches">What it catches</a> · <a href="#watching-the-server">Watching the server</a> · <a href="#without-claude">Without Claude</a> · <a href="#tests">Tests</a></p>
 
 A Claude Code plugin that gives your Linux server a check-up and explains, in plain language, what is wrong and how to fix it. Built for servers that grew in a hurry: a few Docker projects, a firewall someone set up once, SSH nobody has looked at since.
-
-[![tests](https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml/badge.svg)](https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-3b82f6)](LICENSE)
-![Ubuntu | Debian | Rocky](https://img.shields.io/badge/tested%20on-Ubuntu%20%7C%20Debian%20%7C%20Rocky-555)
 
 ![Raw output of the check on a test server with problems planted on purpose](assets/chequeo.svg)
 
@@ -39,6 +43,8 @@ The things that keep showing up on real servers, starting with the ones most peo
 | Docker health | Containers in restart loops or unhealthy, unbounded logs filling the disk, gigabytes of stale images. |
 | Disk and memory | Disks or inodes nearly full, processes killed by the OOM killer. |
 | Maintenance | Failed systemd units, pending security updates, automatic updates off, reboot required, expiring HTTPS certificates, clock out of sync. |
+
+![Check, confirm, explain, fix with you, watch](assets/flujo-en.svg)
 
 The check is read-only. Claude confirms anything doubtful with its own read-only commands before reporting, and changes nothing without asking you first, one change at a time. It also knows the traps that turn a quick fix into an outage: apps that reach their own services through the public IP, Docker rules that belong in `DOCKER-USER` rather than INPUT, and locking yourself out of SSH before testing a second session.
 
@@ -88,3 +94,7 @@ To understand how it is built or to add a new check, read the [project guide](GU
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<p align="center"><sub>Made by <a href="https://github.com/CarolusDevTeam">Carolus</a>. If it is useful to you, a star helps others find it.</sub></p>

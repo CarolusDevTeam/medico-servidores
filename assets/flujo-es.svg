@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330">
+<rect width="1280" height="330" rx="18" fill="#1b2340"/>
+<rect x="40" y="40" width="222" height="250" rx="14" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.12"/>
+<polygon points="104.3,96.4 92.4,108.3 75.6,108.3 63.7,96.4 63.7,79.6 75.6,67.7 92.4,67.7 104.3,79.6" fill="none" stroke="#d9b26b" stroke-opacity="1" stroke-width="3"/>
+<text x="84" y="96" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#d9b26b">1</text>
+<text x="64" y="148" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Revisa</text>
+<text x="64" y="180" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">Un script de Bash de</text>
+<text x="64" y="200" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">solo lectura mira</text>
+<text x="64" y="220" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">firewall, Docker, SSH,</text>
+<text x="64" y="241" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">secretos y discos.</text>
+<line x1="264" y1="165" x2="272" y2="165" stroke="#d9b26b" stroke-width="2.5"/><polygon points="280,165 270,159 270,171" fill="#d9b26b"/>
+<rect x="282" y="40" width="222" height="250" rx="14" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.12"/>
+<polygon points="346.3,96.4 334.4,108.3 317.6,108.3 305.7,96.4 305.7,79.6 317.6,67.7 334.4,67.7 346.3,79.6" fill="none" stroke="#d9b26b" stroke-opacity="1" stroke-width="3"/>
+<text x="326" y="96" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#d9b26b">2</text>
+<text x="306" y="148" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Confirma</text>
+<text x="306" y="180" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">Claude comprueba lo</text>
+<text x="306" y="200" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">dudoso con sus propios</text>
+<text x="306" y="220" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">comandos de solo</text>
+<text x="306" y="241" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">lectura.</text>
+<line x1="506" y1="165" x2="514" y2="165" stroke="#d9b26b" stroke-width="2.5"/><polygon points="522,165 512,159 512,171" fill="#d9b26b"/>
+<rect x="524" y="40" width="222" height="250" rx="14" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.12"/>
+<polygon points="588.3,96.4 576.4,108.3 559.6,108.3 547.7,96.4 547.7,79.6 559.6,67.7 576.4,67.7 588.3,79.6" fill="none" stroke="#d9b26b" stroke-opacity="1" stroke-width="3"/>
+<text x="568" y="96" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#d9b26b">3</text>
+<text x="548" y="148" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Explica</text>
+<text x="548" y="180" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">Un informe en llano, de</text>
+<text x="548" y="200" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">lo más grave a lo menos,</text>
+<text x="548" y="220" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">con el comando exacto</text>
+<text x="548" y="241" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">para cada arreglo.</text>
+<line x1="748" y1="165" x2="756" y2="165" stroke="#d9b26b" stroke-width="2.5"/><polygon points="764,165 754,159 754,171" fill="#d9b26b"/>
+<rect x="766" y="40" width="222" height="250" rx="14" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.12"/>
+<polygon points="830.3,96.4 818.4,108.3 801.6,108.3 789.7,96.4 789.7,79.6 801.6,67.7 818.4,67.7 830.3,79.6" fill="none" stroke="#d9b26b" stroke-opacity="1" stroke-width="3"/>
+<text x="810" y="96" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#d9b26b">4</text>
+<text x="790" y="148" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Arregla contigo</text>
+<text x="790" y="180" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">No cambia nada sin tu</text>
+<text x="790" y="200" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">sí, y lo hace cambio a</text>
+<text x="790" y="220" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">cambio.</text>
+<line x1="990" y1="165" x2="998" y2="165" stroke="#d9b26b" stroke-width="2.5"/><polygon points="1006,165 996,159 996,171" fill="#d9b26b"/>
+<rect x="1008" y="40" width="222" height="250" rx="14" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.12"/>
+<polygon points="1072.3,96.4 1060.4,108.3 1043.6,108.3 1031.7,96.4 1031.7,79.6 1043.6,67.7 1060.4,67.7 1072.3,79.6" fill="none" stroke="#d9b26b" stroke-opacity="1" stroke-width="3"/>
+<text x="1052" y="96" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#d9b26b">5</text>
+<text x="1032" y="148" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Vigila</text>
+<text x="1032" y="180" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">Si quieres, revisa cada</text>
+<text x="1032" y="200" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">hora y te avisa solo de</text>
+<text x="1032" y="220" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">los cambios, por ntfy o</text>
+<text x="1032" y="241" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#f7f3eabb" text-anchor="start">Telegram.</text>
+</svg>
