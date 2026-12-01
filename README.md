@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml"><img src="https://img.shields.io/github/actions/workflow/status/CarolusDevTeam/medico-servidores/pruebas.yml?style=flat-square&labelColor=1b2340&label=tests" alt="Tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-d9b26b?style=flat-square&labelColor=1b2340" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-d9b26b?style=flat-square&labelColor=1b2340" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/tested%20on-Ubuntu%20%7C%20Debian%20%7C%20Rocky-d9b26b?style=flat-square&labelColor=1b2340" alt="Tested on Ubuntu, Debian and Rocky">
 </p>
 
@@ -93,8 +93,15 @@ To understand how it is built or to add a new check, read the [project guide](GU
 
 ## License
 
-[MIT](LICENSE)
+[Apache 2.0](LICENSE) © 2026 Pau Marti
 
 ---
 
-<p align="center"><sub>Made by <a href="https://github.com/CarolusDevTeam">Carolus</a>. If it is useful to you, a star helps others find it.</sub></p>
+<p align="center">
+  <a href="https://github.com/CarolusDevTeam"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/carolus-logo-blanco.svg">
+    <img src="assets/carolus-logo.svg" alt="Carolus AI" width="200">
+  </picture></a>
+</p>
+
+<p align="center"><sub>Made by <b>Pau Marti</b> · <a href="https://github.com/CarolusDevTeam">Carolus AI</a>. If it is useful to you, a star helps others find it.</sub></p>

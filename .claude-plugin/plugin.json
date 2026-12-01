@@ -2,6 +2,16 @@
   "name": "medico-servidores",
   "description": "Revisa la seguridad de tu servidor Linux (Docker saltándose el firewall, IPv6 abierto, reglas que no persisten, SSH, secretos en disco) y te dice cómo arreglarlo.",
   "version": "0.4.0",
-  "license": "MIT",
-  "keywords": ["servidor", "seguridad", "firewall", "docker", "iptables", "devops"]
+  "author": {
+    "name": "Pau Marti"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "servidor",
+    "seguridad",
+    "firewall",
+    "docker",
+    "iptables",
+    "devops"
+  ]
 }

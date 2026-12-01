@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml"><img src="https://img.shields.io/github/actions/workflow/status/CarolusDevTeam/medico-servidores/pruebas.yml?style=flat-square&labelColor=1b2340&label=pruebas" alt="Pruebas"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-d9b26b?style=flat-square&labelColor=1b2340" alt="Licencia: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-Apache%202.0-d9b26b?style=flat-square&labelColor=1b2340" alt="Licencia: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/probado%20en-Ubuntu%20%7C%20Debian%20%7C%20Rocky-d9b26b?style=flat-square&labelColor=1b2340" alt="Probado en Ubuntu, Debian y Rocky">
 </p>
 
@@ -93,8 +93,15 @@ Para entender cómo está hecho o añadir un chequeo nuevo, lee la [guía del pr
 
 ## Licencia
 
-[MIT](LICENSE)
+[Apache 2.0](LICENSE) © 2026 Pau Marti
 
 ---
 
-<p align="center"><sub>Hecho por <a href="https://github.com/CarolusDevTeam">Carolus</a>. Si te resulta útil, una estrella ayuda a que otros lo encuentren.</sub></p>
+<p align="center">
+  <a href="https://github.com/CarolusDevTeam"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/carolus-logo-blanco.svg">
+    <img src="assets/carolus-logo.svg" alt="Carolus AI" width="200">
+  </picture></a>
+</p>
+
+<p align="center"><sub>Hecho por <b>Pau Marti</b> · <a href="https://github.com/CarolusDevTeam">Carolus AI</a>. Si te resulta útil, una estrella ayuda a que otros lo encuentren.</sub></p>
