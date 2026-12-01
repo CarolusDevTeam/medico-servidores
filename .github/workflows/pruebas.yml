@@ -1,0 +1,15 @@
+name: pruebas
+on: [push, pull_request]
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        distro: ["ubuntu:24.04", "debian:12", "rockylinux:9"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sintaxis
+        run: for f in $(git ls-files '*.sh'); do bash -n "$f" || exit 1; done
+      - name: Pruebas en ${{ matrix.distro }}
+        run: DISTROS="${{ matrix.distro }}" bash tests/run.sh

@@ -1,0 +1,15 @@
+{
+  "name": "medico-servidores",
+  "description": "Plugins para cuidar servidores Linux desde Claude Code.",
+  "owner": {
+    "name": "CarolusDevTeam"
+  },
+  "plugins": [
+    {
+      "name": "medico-servidores",
+      "description": "Revisa la seguridad de tu servidor Linux y te dice cómo arreglarlo.",
+      "version": "0.4.0",
+      "source": "./"
+    }
+  ]
+}
