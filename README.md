@@ -4,11 +4,44 @@
   <a href="https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml"><img src="https://img.shields.io/github/actions/workflow/status/CarolusDevTeam/medico-servidores/pruebas.yml?style=flat-square&labelColor=1b2340&label=tests" alt="Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-d9b26b?style=flat-square&labelColor=1b2340" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/tested%20on-Ubuntu%20%7C%20Debian%20%7C%20Rocky-d9b26b?style=flat-square&labelColor=1b2340" alt="Tested on Ubuntu, Debian and Rocky">
+  <a href="https://github.com/CarolusDevTeam/medico-servidores/stargazers"><img src="https://img.shields.io/github/stars/CarolusDevTeam/medico-servidores?style=flat-square&labelColor=1b2340&color=d9b26b" alt="Stars"></a>
+  <img src="https://img.shields.io/github/last-commit/CarolusDevTeam/medico-servidores?style=flat-square&labelColor=1b2340&color=d9b26b" alt="Last commit">
 </p>
 
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
 <p align="center"><a href="#install">Install</a> · <a href="#what-it-catches">What it catches</a> · <a href="#watching-the-server">Watching the server</a> · <a href="#without-claude">Without Claude</a> · <a href="#tests">Tests</a></p>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🔍 A full check-up
+Firewall, Docker, IPv6, SSH, secrets, signs of intrusion, disk and updates. Read-only.
+
+</td>
+<td width="50%" valign="top">
+
+### 💬 In plain language
+Each finding explained, with the exact command to fix it.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🤝 Fixes with you
+Nothing changes without asking, one change at a time, and it knows the traps that cause outages.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔔 Keeps watching
+Hourly check, and an ntfy or Telegram message only when something changes.
+
+</td>
+</tr>
+</table>
 
 A Claude Code plugin that gives your Linux server a check-up and explains, in plain language, what is wrong and how to fix it. Built for servers that grew in a hurry: a few Docker projects, a firewall someone set up once, SSH nobody has looked at since.
 
@@ -90,6 +123,10 @@ DISTROS=debian:12 bash tests/run.sh     # a single distro
 Each scenario starts a container with problems planted on purpose (a world-readable `.env`, a fake root account, a "miner" in `/tmp`, a malicious cron job, open ports, SSH brute-force attempts) behind a different firewall: none, iptables, nftables or ufw. It then checks that every problem is found and that nothing harmless is flagged. Firewall rules stay inside the container and never touch your machine. GitHub Actions runs the whole suite on every push.
 
 To understand how it is built or to add a new check, read the [project guide](GUIA.md) (in Spanish).
+
+## More from Carolus
+
+🎙️ **[asistente-voz-local](https://github.com/CarolusDevTeam/asistente-voz-local)**: A voice assistant you talk to from your browser, with everything running on your own machine.
 
 ## License
 

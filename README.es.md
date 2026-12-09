@@ -4,11 +4,44 @@
   <a href="https://github.com/CarolusDevTeam/medico-servidores/actions/workflows/pruebas.yml"><img src="https://img.shields.io/github/actions/workflow/status/CarolusDevTeam/medico-servidores/pruebas.yml?style=flat-square&labelColor=1b2340&label=pruebas" alt="Pruebas"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-Apache%202.0-d9b26b?style=flat-square&labelColor=1b2340" alt="Licencia: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/probado%20en-Ubuntu%20%7C%20Debian%20%7C%20Rocky-d9b26b?style=flat-square&labelColor=1b2340" alt="Probado en Ubuntu, Debian y Rocky">
+  <a href="https://github.com/CarolusDevTeam/medico-servidores/stargazers"><img src="https://img.shields.io/github/stars/CarolusDevTeam/medico-servidores?style=flat-square&labelColor=1b2340&color=d9b26b" alt="Estrellas"></a>
+  <img src="https://img.shields.io/github/last-commit/CarolusDevTeam/medico-servidores?style=flat-square&labelColor=1b2340&color=d9b26b" alt="Último cambio">
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 
 <p align="center"><a href="#instalación">Instalación</a> · <a href="#qué-detecta">Qué detecta</a> · <a href="#vigilancia">Vigilancia</a> · <a href="#sin-claude">Sin Claude</a> · <a href="#pruebas">Pruebas</a></p>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🔍 Un chequeo completo
+Firewall, Docker, IPv6, SSH, secretos, signos de intrusión, disco y actualizaciones. Solo lectura.
+
+</td>
+<td width="50%" valign="top">
+
+### 💬 En lenguaje llano
+Cada hallazgo explicado, con el comando exacto para arreglarlo.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🤝 Arregla contigo
+No cambia nada sin preguntar, de uno en uno, y conoce las trampas que tumban servicios.
+
+</td>
+<td width="50%" valign="top">
+
+### 🔔 Sigue vigilando
+Chequeo cada hora y aviso por ntfy o Telegram solo cuando algo cambia.
+
+</td>
+</tr>
+</table>
 
 Un plugin de Claude Code que le pasa consulta a tu servidor Linux y te explica en lenguaje llano qué está mal y cómo arreglarlo. Pensado para servidores que han crecido con prisas: unos cuantos proyectos en Docker, un firewall que alguien montó una vez y un SSH que nadie ha vuelto a mirar.
 
@@ -90,6 +123,10 @@ DISTROS=debian:12 bash tests/run.sh     # solo una distro
 Cada escenario arranca un contenedor con fallos metidos a propósito (un `.env` legible por todos, una cuenta root falsa, un "minero" en `/tmp`, un cron malicioso, puertos abiertos, intentos de fuerza bruta por SSH) detrás de un firewall distinto: ninguno, iptables, nftables o ufw. Después comprueba que se detecta todo y que no se marca nada inocente. Las reglas de firewall se quedan dentro del contenedor y no tocan tu máquina. GitHub Actions pasa todas las pruebas con cada cambio.
 
 Para entender cómo está hecho o añadir un chequeo nuevo, lee la [guía del proyecto](GUIA.md).
+
+## Más de Carolus
+
+🎙️ **[asistente-voz-local](https://github.com/CarolusDevTeam/asistente-voz-local)**: Un asistente de voz en el navegador con todo corriendo en tu propia máquina.
 
 ## Licencia
 
