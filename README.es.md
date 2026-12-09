@@ -10,20 +10,20 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 
-<p align="center"><a href="#instalación">Instalación</a> · <a href="#qué-detecta">Qué detecta</a> · <a href="#vigilancia">Vigilancia</a> · <a href="#sin-claude">Sin Claude</a> · <a href="#pruebas">Pruebas</a></p>
+<p align="center"><a href="#en-pocas-palabras">En pocas palabras</a> · <a href="#instalación">Instalación</a> · <a href="#qué-detecta">Qué detecta</a> · <a href="#también-puede-vigilar">Vigilancia</a> · <a href="#para-quien-quiera-los-detalles-técnicos">Detalles técnicos</a></p>
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🔍 Un chequeo completo
-Firewall, Docker, IPv6, SSH, secretos, signos de intrusión, disco y actualizaciones. Solo lectura.
+### 🔍 Una revisión completa
+Firewall, Docker, accesos, contraseñas olvidadas, señales de intrusos, espacio en disco y actualizaciones. Solo mira; no cambia nada.
 
 </td>
 <td width="50%" valign="top">
 
-### 💬 En lenguaje llano
-Cada hallazgo explicado, con el comando exacto para arreglarlo.
+### 💬 Explicado en lenguaje llano
+Cada problema viene con por qué importa y el comando exacto para arreglarlo.
 
 </td>
 </tr>
@@ -31,23 +31,37 @@ Cada hallazgo explicado, con el comando exacto para arreglarlo.
 <td width="50%" valign="top">
 
 ### 🤝 Arregla contigo
-No cambia nada sin preguntar, de uno en uno, y conoce las trampas que tumban servicios.
+No toca nada sin tu permiso, y de uno en uno. Conoce los errores típicos que dejan un servidor sin servicio.
 
 </td>
 <td width="50%" valign="top">
 
-### 🔔 Sigue vigilando
-Chequeo cada hora y aviso por ntfy o Telegram solo cuando algo cambia.
+### 🔔 Lo vigila por ti
+Puede revisarlo cada hora y mandarte un mensaje (ntfy o Telegram) solo cuando algo cambia.
 
 </td>
 </tr>
 </table>
 
-Un plugin de Claude Code que le pasa consulta a tu servidor Linux y te explica en lenguaje llano qué está mal y cómo arreglarlo. Pensado para servidores que han crecido con prisas: unos cuantos proyectos en Docker, un firewall que alguien montó una vez y un SSH que nadie ha vuelto a mirar.
+## En pocas palabras
+
+Un **servidor** es el ordenador, normalmente alquilado en un centro de datos, donde viven tu web, tu aplicación o tu
+base de datos. Con el tiempo, los servidores acumulan problemas en los que nadie se fija: una puerta abierta a
+internet, una contraseña antigua en un archivo que cualquiera puede leer, un disco a punto de llenarse. No duelen hasta
+el día en que duelen.
+
+**medico-servidores** le **pasa consulta** a ese ordenador, como haría un médico: lo revisa todo, te cuenta qué falla
+con palabras que se entienden y te propone cómo arreglarlo. Funciona dentro de **Claude Code**, el asistente de
+inteligencia artificial de Anthropic para la línea de comandos, así que basta con preguntarle *«¿es seguro mi
+servidor?»*.
+
+Está pensado para servidores que han crecido con prisas: unos cuantos proyectos en Docker, un firewall que alguien
+montó una vez y un acceso remoto que nadie ha vuelto a mirar.
 
 ![Salida del chequeo en un servidor de prueba con fallos metidos a propósito](assets/chequeo.svg)
 
-<sub>El chequeo tal cual, en uno de los contenedores de prueba, donde los fallos están metidos a propósito. Dentro de Claude Code recibes lo mismo agrupado, explicado y con el comando exacto para arreglar cada cosa.</sub>
+<sub>El chequeo tal cual, en uno de nuestros servidores de prueba, donde los fallos están metidos a propósito. Dentro de
+Claude Code recibes lo mismo, agrupado, explicado y con el comando exacto para arreglar cada cosa.</sub>
 
 ## Instalación
 
@@ -58,75 +72,119 @@ Desde Claude Code, en el servidor:
 /plugin install medico-servidores@medico-servidores
 ```
 
-Después pídeselo con tus palabras: *"revisa mi servidor"*, *"¿es seguro mi servidor?"*. O llámalo directamente con `/medico-servidores:revisar-servidor`.
+Después pídeselo con tus palabras: *«revisa mi servidor»*, *«¿es seguro mi servidor?»*. O llámalo directamente con
+`/medico-servidores:revisar-servidor`.
 
 ## Qué detecta
 
 Lo que se repite una y otra vez en servidores de verdad, empezando por lo que casi nadie sabe:
 
-| Problema | Por qué importa |
+| Problema | Dicho llanamente |
 |---|---|
-| Docker se salta el firewall | Un puerto publicado por un contenedor queda abierto a internet aunque tengas una regla DROP en INPUT, porque Docker lo encamina por FORWARD. |
-| IPv6 abierto | El puerto está cerrado por IPv4 y abierto de par en par por IPv6. |
-| Reglas que se pierden al reiniciar | Lo que pones a mano con `iptables` desaparece en el siguiente reinicio. |
-| Puertos expuestos | Servicios escuchando en todas las interfaces sin que lo sepas. |
-| SSH | Entrar con contraseña, entrar como root, e intentos de fuerza bruta sin nada (fail2ban, CrowdSec) que los frene. |
-| Secretos tirados por el disco | `.env` que puede leer cualquier usuario, copias `.bak` con contraseñas dentro. |
-| Señales de intrusión | Cuentas de más con UID 0, procesos ejecutándose desde `/tmp`, tareas de cron que descargan y ejecutan código, claves SSH añadidas hace poco, entradas desde IPs nuevas. |
-| Salud de Docker | Contenedores reiniciándose en bucle o unhealthy, logs sin límite llenando el disco, gigas de imágenes viejas. |
-| Disco y memoria | Discos o inodos casi llenos, procesos que el sistema ha matado por falta de RAM. |
-| Mantenimiento | Servicios de systemd caídos, parches de seguridad pendientes, actualizaciones automáticas apagadas, reinicio pendiente, certificados HTTPS a punto de caducar, reloj sin sincronizar. |
+| Docker se salta el firewall | Tu firewall dice «cerrado», pero un programa que corre en Docker sigue accesible desde internet. Docker entra por una puerta lateral que las reglas habituales no cubren |
+| IPv6 abierto | La puerta está cerrada en la dirección de internet de siempre (IPv4) y abierta de par en par en la nueva (IPv6) |
+| Reglas que se pierden al reiniciar | Las reglas del firewall puestas a mano desaparecen la próxima vez que el servidor se reinicia |
+| Servicios expuestos | Programas escuchando a todo internet sin que lo sepas |
+| Acceso remoto (SSH) | Entrar con contraseña en vez de con llave, entrar como el usuario todopoderoso «root», o atacantes probando contraseñas sin nada que los frene |
+| Contraseñas tiradas por el disco | Archivos de configuración con contraseñas que puede leer cualquiera, o copias de seguridad viejas con contraseñas dentro |
+| Señales de intrusos | Cuentas de administrador de más, programas funcionando desde carpetas temporales, tareas programadas que descargan y ejecutan código, llaves de acceso añadidas hace poco, entradas desde sitios nuevos |
+| Salud de Docker | Programas que se caen y se reinician una y otra vez, registros que crecen hasta llenar el disco, gigas de copias viejas |
+| Disco y memoria | Un disco a punto de llenarse, programas cerrados por quedarse sin memoria |
+| Mantenimiento | Servicios que no arrancaron, actualizaciones de seguridad pendientes, actualizaciones automáticas apagadas, un reinicio pendiente, certificados de la web a punto de caducar, el reloj desajustado |
 
-![Revisa, confirma, explica, arregla contigo, vigila](assets/flujo-es.svg)
+![Revisar, confirmar, explicar, arreglar contigo, vigilar](assets/flujo-es.svg)
 
-El chequeo es de solo lectura. Claude confirma lo dudoso con sus propios comandos de solo lectura antes de dar el informe, y no cambia nada sin preguntarte antes, cambio a cambio. Además conoce las trampas que convierten un arreglo rápido en una caída: apps que llegan a sus propios servicios por la IP pública, reglas de Docker que van en `DOCKER-USER` y no en INPUT, y quedarte fuera del SSH por no probar antes otra sesión.
+**El chequeo solo mira; nunca cambia nada.** Cuando algo es dudoso, Claude lo confirma con más comandos de solo lectura
+antes de contártelo. No cambia nada sin preguntarte, y de uno en uno, y conoce las trampas que convierten un arreglo
+rápido en una caída (por ejemplo, quedarte fuera del servidor al cerrar una puerta).
 
-## Vigilancia
+## También puede vigilar
 
-Puede revisar el servidor cada hora y avisarte solo cuando algo cambia: un problema nuevo, uno que se ha resuelto, una entrada desde una IP que no había visto. Pídeselo a Claude (*"vigila mi servidor"*) o instálalo tú:
+Puede revisar el servidor cada hora y avisarte **solo cuando algo cambia**: un problema nuevo, uno que desaparece o una
+entrada desde un sitio que no había visto antes. Pídele a Claude *«vigila mi servidor»*, o instálalo tú:
 
 ```bash
 sudo bash skills/revisar-servidor/scripts/instalar-vigilancia.sh --ntfy https://ntfy.sh/un-tema-secreto
-sudo bash skills/revisar-servidor/scripts/instalar-vigilancia.sh --telegram <TOKEN_BOT> <CHAT_ID>
-sudo bash skills/revisar-servidor/scripts/instalar-vigilancia.sh --quitar
+sudo bash skills/revisar-servidor/scripts/instalar-vigilancia.sh --telegram <TOKEN_DEL_BOT> <CHAT_ID>
+sudo bash skills/revisar-servidor/scripts/instalar-vigilancia.sh --quitar     # desinstalar
 ```
 
-Funciona con un timer de systemd. El token de Telegram se guarda en `/etc/medico-servidores.conf`, que solo puede leer root.
+También hay un aviso discreto al abrir Claude Code: si la última revisión encontró problemas serios, te sale una línea
+sin que preguntes. La revisión se repite en segundo plano como mucho cada seis horas, así que el arranque no se hace
+más lento.
 
-También hay un aviso ligero al abrir Claude Code: si el último chequeo encontró problemas graves, te sale una línea sin tener que pedirlo. El chequeo se rehace en segundo plano como mucho cada seis horas, así que no retrasa el arranque.
+---
 
-## Sin Claude
+## Para quien quiera los detalles técnicos
 
-El chequeo es un único script de Bash y funciona solo:
+A partir de aquí, detalles para quien lo instala, lo mantiene o lo amplía.
+
+### Qué revisa, técnicamente
+
+| Área | Detalle |
+|---|---|
+| Firewall | Los puertos que publica Docker pasan por FORWARD, no por INPUT, así que una regla DROP en INPUT no los cubre; las reglas van en `DOCKER-USER`. IPv6 por separado. Reglas puestas a mano con `iptables` sin persistencia |
+| Puertos | Servicios escuchando en `0.0.0.0` / `::` |
+| SSH | `PasswordAuthentication`, `PermitRootLogin`, fuerza bruta sin fail2ban ni CrowdSec |
+| Secretos | `.env` legibles por cualquier usuario, copias `.bak` con contraseñas |
+| Intrusión | Cuentas de más con UID 0, procesos desde `/tmp`, cron que descarga y ejecuta código, `authorized_keys` recientes, entradas desde IPs nuevas |
+| Docker | Contenedores en bucle de reinicios o no sanos, logs sin límite, imágenes viejas |
+| Disco y memoria | Discos o inodos casi llenos, procesos cerrados por el OOM killer |
+| Mantenimiento | Unidades de systemd fallidas, actualizaciones de seguridad pendientes, unattended-upgrades apagado, reinicio pendiente, certificados HTTPS a punto de caducar, reloj desincronizado |
+
+También conoce las trampas: aplicaciones que llegan a sus propios servicios por la IP pública (hairpin), y probar una
+segunda sesión SSH antes de cerrar la primera.
+
+La vigilancia funciona como un temporizador de systemd. El token de Telegram se guarda en `/etc/medico-servidores.conf`,
+que solo puede leer root.
+
+### Sin Claude
+
+El chequeo es un único script de Bash y funciona por su cuenta:
 
 ```bash
-sudo bash skills/revisar-servidor/scripts/chequeo.sh            # busca en /opt /srv /var/www /home /root
-sudo bash skills/revisar-servidor/scripts/chequeo.sh /data      # o en las carpetas que le digas
+sudo bash skills/revisar-servidor/scripts/chequeo.sh            # mira en /opt /srv /var/www /home /root
+sudo bash skills/revisar-servidor/scripts/chequeo.sh /datos     # o en las carpetas que le digas
 ```
 
-Saca una línea por hallazgo con el formato `NIVEL|area|clave|mensaje`, fácil de filtrar con grep o de pasar a otra herramienta.
+Saca una línea por hallazgo con el formato `NIVEL|área|clave|mensaje`, fácil de filtrar o de pasar a otra herramienta.
 
-## Requisitos
+### Requisitos
 
-- Probado en Ubuntu 24.04, Debian 12 y Rocky Linux 9. Debería ir en Alma, RHEL y otras derivadas.
+- Probado en Ubuntu 24.04, Debian 12 y Rocky Linux 9. Alma, RHEL y otras derivadas deberían funcionar.
 - Entiende iptables, nftables, ufw y firewalld.
-- Hace falta `bash` y `ss`. Docker, `sshd` y `curl` (para los avisos) son opcionales; lo que falte se salta.
+- Necesita `bash` y `ss`. Docker, `sshd` y `curl` (para los avisos) son opcionales; lo que falte se salta.
 - Alpine (busybox) y Arch no están soportados por ahora.
 
-## Pruebas
+### Pruebas
 
 ```bash
-bash tests/run.sh                       # todas: avisos, instalador y 11 escenarios de firewall en 3 distros (necesita Docker)
+bash tests/run.sh                       # todo: avisos, instalador, 11 escenarios de firewall en 3 distros (necesita Docker)
 DISTROS=debian:12 bash tests/run.sh     # solo una distro
 ```
 
-Cada escenario arranca un contenedor con fallos metidos a propósito (un `.env` legible por todos, una cuenta root falsa, un "minero" en `/tmp`, un cron malicioso, puertos abiertos, intentos de fuerza bruta por SSH) detrás de un firewall distinto: ninguno, iptables, nftables o ufw. Después comprueba que se detecta todo y que no se marca nada inocente. Las reglas de firewall se quedan dentro del contenedor y no tocan tu máquina. GitHub Actions pasa todas las pruebas con cada cambio.
+Cada escenario arranca un contenedor con fallos metidos a propósito (un `.env` legible por todos, una cuenta root falsa,
+un «minero» en `/tmp`, un cron malicioso, puertos abiertos, intentos de fuerza bruta por SSH) detrás de un firewall
+distinto: ninguno, iptables, nftables o ufw. Después comprueba que se detecta cada fallo y que no se marca nada
+inofensivo. Las reglas de firewall se quedan dentro del contenedor y nunca tocan tu máquina. GitHub Actions lanza todas
+las pruebas en cada cambio.
 
 Para entender cómo está hecho o añadir un chequeo nuevo, lee la [guía del proyecto](GUIA.md).
 
+### Pequeño glosario
+
+| Palabra | Qué significa aquí |
+|---|---|
+| **Servidor** | El ordenador, normalmente alquilado en un centro de datos, donde vive tu web o tu aplicación |
+| **Firewall** | El portero que decide qué conexiones de internet pueden entrar |
+| **SSH** | La forma en que los administradores entran a un servidor a distancia |
+| **Docker** | Una herramienta que ejecuta programas en paquetes cerrados llamados contenedores |
+| **Claude Code** | El asistente de IA de Anthropic para la línea de comandos; este proyecto es un plugin para él |
+
 ## Más de Carolus
 
-🎙️ **[asistente-voz-local](https://github.com/CarolusDevTeam/asistente-voz-local)**: Un asistente de voz en el navegador con todo corriendo en tu propia máquina.
+🎙️ **[asistente-voz-local](https://github.com/CarolusDevTeam/asistente-voz-local)**: un asistente de voz en el navegador
+con todo funcionando en tu propio ordenador.
 
 ## Licencia
 
